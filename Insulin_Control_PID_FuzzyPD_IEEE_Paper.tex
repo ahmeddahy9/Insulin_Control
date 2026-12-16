@@ -1,0 +1,265 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{balance}
+\usepackage{multirow}
+
+\title{Comparative Evaluation of PID and Mamdani Fuzzy PD Controllers for Glucose Regulation Using the Extended Bergman Minimal Model}
+
+\author{
+\IEEEauthorblockN{Ahmed Dahy, Tarek Wael, Mohamed Mahmoud, Hager Mohsen}
+\IEEEauthorblockA{Faculty of Artificial Intelligence, Kafrelsheikh University, Egypt}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This study compares a tuned discrete proportional--integral--derivative (PID) controller and a Mamdani fuzzy proportional--derivative (PD)-type controller for glucose regulation using a four-state Extended Bergman Minimal Model (EBMM). The corrected implementation calculates patient-specific basal insulin infusion as $u_b=p_4 I_b$ and constrains total infusion to the simulation range of 0--14 mU/L/min. The primary evaluation comprises 84 scenarios and 588 simulation runs, including open-loop operation and two controllers evaluated under three safety configurations. In 50 Monte Carlo parameter-variation cases, the noise-free-tuned PID achieved a median mean absolute error (MAE) of 11.06 mg/dL, compared with 13.14 mg/dL for fuzzy PD, while fuzzy PD exhibited lower median control activity (0.753 versus 0.888). In ten held-out sensor-noise scenarios, the primary PID produced six cases with glucose below 70 mg/dL, whereas fuzzy PD produced none. Noise-aware PID retuning reduced the noisy-test median MAE from 34.84 to 15.10 mg/dL and reduced the observed below-70 cases from six to zero, while clean Monte Carlo median MAE increased from 11.06 to 12.15 mg/dL. These findings demonstrate a tuning-distribution trade-off within the simulated model and tested scenarios; they do not establish clinical superiority, safety, or dosing capability.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Glucose regulation, Extended Bergman Minimal Model, PID control, Mamdani fuzzy control, sensor noise, Monte Carlo simulation, insulin accounting.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Glucose regulation is a nonlinear feedback-control problem influenced by meal appearance, insulin action, patient-to-patient parameter variation, and measurement disturbance. Bergman-family minimal models provide a compact mathematical framework for studying glucose--insulin dynamics and evaluating control strategies. Prior work has investigated adaptive parametric compensation for glucose regulation using Bergman-family models \cite{nath}. More detailed in-silico platforms, including the UVA/Padova Type 1 Diabetes Simulator, have been developed for preclinical algorithm assessment; simulation-based evaluation, however, does not replace clinical validation \cite{cobelli}.
+
+Classical PID control is widely used because of its relatively simple structure and interpretable parameters. Fuzzy logic control offers a rule-based nonlinear mapping that can represent control behavior without relying on a single fixed linear relationship. Fuzzy controllers have also been investigated for glucose regulation \cite{sayed}. Their relative performance depends on the model, controller structure, tuning objective, disturbance conditions, and safety mechanisms.
+
+This study compares a discrete PID controller and a Mamdani fuzzy PD-type controller in one four-state intravenous EBMM simulation codebase. The work emphasizes physically consistent basal-insulin accounting, explicit safety-layer evaluation, and sensitivity to controller tuning under sensor noise. It does not propose a new physiological model or a clinically validated controller.
+
+The research questions are:
+\begin{itemize}
+    \item How do the PID and Mamdani fuzzy PD-type controllers compare in glucose tracking and control activity under clean parameter variation?
+    \item How do the controllers respond to held-out sensor-noise realizations?
+    \item How does noise-aware tuning change the measured trade-off between noisy-condition response and clean-condition tracking?
+    \item What limitations arise from the selected controller parameters and safety-layer design?
+\end{itemize}
+
+The main contribution is a corrected and reproducible simulation comparison using patient-specific basal infusion and actuator bounds, supported by a primary suite of 84 scenarios and 588 runs, Monte Carlo parameter variation, held-out noise tests, and a separate noise-aware tuning experiment.
+
+\section{System Model and Implementation}
+
+\subsection{Extended Bergman Minimal Model}
+The simulated state vector is
+\begin{equation}
+\mathbf{y}(t)=[G(t),X(t),I(t),D(t)]^\top,
+\end{equation}
+where $G$ is plasma glucose, $X$ is remote insulin action, $I$ is plasma insulin concentration, and $D$ is the meal-glucose appearance disturbance. The model is represented by
+\begin{align}
+\frac{dG}{dt} &= -p_1(G-G_b)-XG+D, \label{eq:glucose}\\
+\frac{dX}{dt} &= -p_2X+p_3(I-I_b), \label{eq:remote}\\
+\frac{dI}{dt} &= -p_4(I-I_b)+u, \label{eq:insulin}\\
+\frac{dD}{dt} &= -p_5D. \label{eq:meal}
+\end{align}
+Here, $p_1,\ldots,p_5$ are model parameters, while $G_b$ and $I_b$ denote basal glucose and insulin values. Meal events are represented as discrete jumps,
+\begin{equation}
+D \leftarrow D+D_0,
+\end{equation}
+after which the disturbance decays exponentially according to \eqref{eq:meal}.
+
+The adopted parameter values are literature-derived simulation values and were not fitted to individual clinical records. The model uses intravenous insulin and a single-compartment representation. Accordingly, its results should be interpreted as computational control-design findings rather than predictions of clinical outcomes.
+
+\subsection{Numerical Integration and Sampling}
+The controller input is held constant between controller updates (zero-order hold). The controller sampling interval is 5 min, and the plant is integrated using classical fourth-order Runge--Kutta (RK4) with a maximum internal step of 1 min. A separate high-accuracy DOP853 integrator is included as a reference for numerical-convergence tests. Both controllers receive the same measured glucose signal, paired noise realization, and filtered glucose-rate signal. The derivative-filter time constant is 10 min.
+
+\subsection{Corrected Insulin Accounting}
+The controller command $u$ represents a deviation from the patient's basal infusion; it is not the total infusion. For each simulated parameter set, basal infusion is calculated as
+\begin{equation}
+u_b=p_4 I_b.
+\end{equation}
+The total infusion is
+\begin{equation}
+u_{\mathrm{total}}=u_b+u.
+\end{equation}
+The controller deviation is constrained using patient-specific bounds:
+\begin{equation}
+-u_b \leq u \leq 14-u_b,
+\end{equation}
+which enforces
+\begin{equation}
+0 \leq u_{\mathrm{total}} \leq 14
+\quad \text{mU/L/min}.
+\end{equation}
+This correction is essential because a fixed deviation bound can produce physically inconsistent total infusion values when patient basal requirements vary. In the corrected implementation, 97 negative-plasma-insulin cases in the archived Stage-4 results were reduced to zero, and corrected total infusion remained within the specified simulation bounds.
+
+\section{Controller Design and Tuning}
+
+\subsection{Discrete PID Controller}
+The discrete parallel PID controller uses proportional action on glucose error, an integral state, and derivative action based on a filtered glucose-rate signal. Conditional-integration anti-windup uses the final command after the safety layer. The primary tuned gains are
+\begin{equation}
+K_p=1.23752,\qquad
+K_i=1.1578\times10^{-7},\qquad
+K_d=50.5525.
+\end{equation}
+The integral gain is effectively zero at this optimum. Therefore, this particular tuned PID configuration behaves approximately as a PD controller. This observation is important when interpreting the comparison: the results do not establish superiority of the full PID controller family.
+
+\subsection{Mamdani Fuzzy PD-Type Controller}
+The fuzzy controller maps two inputs---glucose error $e$ and filtered error rate $de/dt$---to a normalized control command. Each input uses five triangular/shoulder membership sets: NB, NS, ZE, PS, and PB. The rule base contains $5\times5$ rules. Min is used for rule conjunction, max for aggregation, and centroid defuzzification is performed on a 1201-point output grid.
+
+The normalized output is asymmetrically scaled. Positive commands use the scale $S_{u,\mathrm{pos}}$, while negative commands use the patient's basal infusion $u_b$ to permit complete suspension. The primary optimized scales are
+\begin{equation}
+S_{e,\mathrm{pos}}=83.7373,\quad
+S_{de}=2.7850,\quad
+S_{u,\mathrm{pos}}=12.6000.
+\end{equation}
+The optimized positive output scale is effectively at its upper search bound. Consequently, the reported fuzzy configuration may be constrained by the selected optimization range, and the optimum should not be treated as an unconstrained global optimum.
+
+\subsection{Signal Conditioning and Optimization}
+Both controllers use the same measured glucose signal, paired noise realization, and filtered derivative. Differential evolution is used for tuning with the same objective, population size of 45, 43 generations, 1,980 evaluations per seed, and five seeds; the best seed is retained.
+
+The objective is
+\begin{equation}
+J=\frac{1}{T}\int_0^T |G(t)-100|\,dt
++M\max(0,G_c-G_{\min}),
+\end{equation}
+where $M=100$ and the primary penalty threshold is $G_c=80$ mg/dL. Primary tuning uses one nominal noise-free T0 scenario. Noise-aware tuning uses six separate noisy T0 realizations (three each at sensor-noise standard deviations of 5 and 10 mg/dL). The tuning-noise seeds are disjoint from the ten held-out noisy test scenarios.
+
+\section{Experimental Design}
+
+\subsection{Primary Simulation Suite}
+The primary suite contains 84 scenarios and 588 simulation runs. The runs include open-loop operation and two controllers evaluated under three safety configurations:
+\begin{itemize}
+    \item Level A: actuator clamp.
+    \item Level B: actuator clamp plus suspension below 70 mg/dL.
+    \item Level C: Level B plus a predictive supervisor.
+\end{itemize}
+The scenarios cover nominal operation, meals, parameter variation, disturbances, sensor noise, and Monte Carlo virtual patients.
+
+\subsection{Monte Carlo Parameter Variation}
+The clean-condition Monte Carlo experiment uses 50 virtual patients with parameter variation and paired controller comparisons. It evaluates tracking error, control activity, time in the 70--180 mg/dL range, and occurrences below 70 mg/dL.
+
+\subsection{Held-Out Sensor Noise}
+The held-out noise experiment contains ten paired test realizations: five at a noise standard deviation of 5 mg/dL and five at 10 mg/dL. The test realizations are kept separate from the six noisy realizations used for noise-aware tuning. The small held-out sample means the results are descriptive of the tested realizations and do not support broad safety generalization.
+
+\subsection{Noise-Aware Retuning and Penalty Sensitivity}
+Noise-aware tuning uses six noisy T0 realizations, separate from the held-out test set. Penalty sensitivity is examined by retuning at $G_c=90$ and 95 mg/dL compared with the primary $G_c=80$ mg/dL setting. The penalty did not activate at the nominal T0 optimum, so this experiment indicates local sensitivity in a non-binding regime rather than demonstrated hypoglycemia prevention.
+
+\section{Results}
+
+\subsection{Clean Monte Carlo Comparison}
+Table~\ref{tab:clean} summarizes the primary noise-free-tuned controller results under Level A for 50 parameter-varied virtual patients.
+
+\begin{table}[ht]
+\caption{Clean Monte Carlo comparison (50 virtual patients, Level A)}
+\label{tab:clean}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Metric & PID & Fuzzy PD\\
+\midrule
+Median MAE (mg/dL) & 11.06 & 13.14\\
+Median IAE & 15,927.50 & 18,922.48\\
+Median $du_{\mathrm{rms}}$ & 0.888 & 0.753\\
+Time in 70--180 mg/dL & 93.50\% & 93.25\%\\
+Runs with $G<70$ mg/dL & 0/50 & 0/50\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The PID achieved a lower median MAE than fuzzy PD, while fuzzy PD exhibited lower median control activity. Paired Wilcoxon signed-rank testing for MAE gave $p=1.78\times10^{-15}$. The median paired difference (PID minus fuzzy PD) was $-2.07$ mg/dL, with a paired-bootstrap 95\% percentile interval from $-2.23$ to $-1.94$ mg/dL based on 20,000 resamples. For control activity, the median paired difference in $du_{\mathrm{rms}}$ was 0.141 (95\% interval 0.119 to 0.153; $p=1.78\times10^{-15}$). These are paired scenario-level comparisons; their confidence intervals summarize the observed finite scenario set and are not population guarantees.
+
+\subsection{Held-Out Sensor-Noise Comparison}
+Table~\ref{tab:noise} presents the primary noise-free-tuned controller results in the ten held-out sensor-noise scenarios.
+
+\begin{table}[ht]
+\caption{Held-out sensor-noise comparison (10 paired realizations, Level A)}
+\label{tab:noise}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Metric & PID & Fuzzy PD\\
+\midrule
+Median MAE (mg/dL) & 34.84 & 19.64\\
+Worst minimum glucose (mg/dL) & 42.23 & 78.08\\
+Scenarios with $G<70$ mg/dL & 6/10 & 0/10\\
+Median $du_{\mathrm{rms}}$ & 6.504 & 2.884\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For paired MAE, the median PID-minus-fuzzy difference was 15.20 mg/dL (95\% paired-bootstrap interval 10.30 to 20.76; Wilcoxon $p=0.0020$). For minimum glucose, the median paired difference was $-26.57$ mg/dL (95\% interval $-33.94$ to $-17.76$; $p=0.0020$). Because the test set contains only ten realizations, these findings are specific to the tested noise conditions and must not be interpreted as a general safety guarantee.
+
+\subsection{Noise-Aware Retuning}
+Table~\ref{tab:retuning} compares noise-free and noise-aware tuning for both controllers.
+
+\begin{table*}[ht]
+\caption{Noise-aware retuning results}
+\label{tab:retuning}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Controller / tuning & Noise-test median MAE & Worst $G_{\min}$ & Cases $G<70$ & Clean MC median MAE\\
+\midrule
+PID / noise-free & 34.84 & 42.23 & 6/10 & 11.06\\
+PID / noise-aware & 15.10 & 86.30 & 0/10 & 12.15\\
+Fuzzy / noise-free & 19.64 & 78.08 & 0/10 & 13.14\\
+Fuzzy / noise-aware & 17.48 & 83.78 & 0/10 & 13.81\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Noise-aware PID tuning reduced the noisy-set median MAE from 34.84 to 15.10 mg/dL and reduced the observed below-70 cases from six to zero in the ten held-out noise scenarios. Its clean Monte Carlo median MAE increased from 11.06 to 12.15 mg/dL. Noise-aware fuzzy tuning changed noisy-set median MAE from 19.64 to 17.48 mg/dL, while clean Monte Carlo median MAE changed from 13.14 to 13.81 mg/dL.
+
+The noise-aware PID noisy-set mean objective decreased from 1312.73 to 28.35, while the clean T0 objective changed from 24.13 to 26.94. For fuzzy tuning, the noisy-set objective changed from 29.73 to 29.27, and the clean T0 objective changed from 27.54 to 28.00. Importantly, noise-aware fuzzy tuning had one below-70 case in the separate 50-case Monte Carlo group (worst minimum glucose 67.71 mg/dL), despite having no such cases in the ten noise-only test scenarios. Therefore, the evidence supports improvement for the tested noisy PID group, not universal elimination of low-glucose events.
+
+\subsection{Safety-Layer and Penalty Sensitivity}
+The predictive Level-C supervisor reduced, but did not eliminate, the primary PID's low-glucose events in the noise group: the number of scenarios below 70 mg/dL decreased from six at Level A to five at Level C. The supervisor uses nominal model parameters, so its predictions may degrade under parameter mismatch.
+
+The $G_c=90/95$ mg/dL retuning experiment changed the tuned parameters only slightly. However, the penalty did not activate at the nominal T0 optimum. This is local insensitivity in a non-binding regime, not evidence that the penalty protects against actual hypoglycemia.
+
+\section{Discussion}
+The results do not identify a universal winner. Under clean Monte Carlo parameter variation, the primary PID configuration achieved lower tracking error, while fuzzy PD used less control activity. Under the ten held-out sensor-noise cases, the primary fuzzy controller had lower median MAE and fewer below-70 events than the primary noise-free-tuned PID. Noise-aware PID retuning substantially improved the tested noisy-condition results, with a modest increase in clean-condition median MAE.
+
+These findings show that controller ranking depends on the tuning distribution and evaluation regime. A controller optimized only on a nominal noise-free scenario may not retain the same relative performance when measurement noise is introduced. Conversely, tuning for noisy conditions can shift the clean-condition trade-off. The separate tuning and held-out noise realizations reduce direct reuse of test noise during tuning, but the held-out sample remains small.
+
+Interpretation is also constrained by the near-zero PID integral gain and the fuzzy positive output scale reaching its upper search bound. The tuned PID therefore behaves approximately as a PD controller, while the fuzzy optimum may be limited by its search boundary. The comparison should consequently be understood as a comparison of the two implemented and tuned configurations, not as proof that one entire controller family is superior.
+
+The safety results require particular care. Level C reduced the number of primary PID noise scenarios below 70 mg/dL from six to five, but did not eliminate such events. In addition, the nominal predictive supervisor may be less accurate when patient parameters differ from the nominal model. The penalty sensitivity experiment did not activate the penalty at the nominal optimum, so it does not demonstrate active protection under hypoglycemia-prone conditions.
+
+\section{Limitations and Threats to Validity}
+Several limitations restrict the conclusions:
+\begin{itemize}
+    \item Model parameters are adopted from literature rather than identified from individual patients. The Percival parameter set is hybrid: only $p_1$--$p_4$ were verified, while $G_b$, $I_b$, and $p_5$ are inherited from Nath.
+    \item The model uses intravenous insulin and a single-compartment representation. Glucagon, exercise, sensor lag, subcutaneous absorption, and realistic pump dynamics are omitted.
+    \item Meal appearance is represented by a disturbance jump at the event time followed by exponential decay.
+    \item Primary tuning uses one nominal noise-free scenario. Noise-aware tuning uses six noisy realizations, while the held-out noise test contains only ten scenarios.
+    \item The fuzzy positive output scale reaches its upper optimization bound, and the tuned PID integral gain is nearly zero. Broad controller-family claims are therefore inappropriate.
+    \item The predictive supervisor uses nominal parameters. The penalty sensitivity experiment does not activate the penalty at the nominal optimum.
+    \item The 14 mU/L/min total-infusion cap and absence of an actuator rate limit are simulation assumptions, not medical-device specifications.
+    \item Simulation results do not establish clinical safety, efficacy, or deployability and do not replace preclinical simulator validation or clinical trials.
+\end{itemize}
+
+Future work should expand the independent held-out sensor-noise set to at least 30--50 realizations per noise level, retain paired noise sequences, test deliberately hypoglycemia-prone cases in which the safety penalty activates, investigate wider optimization bounds and multi-start robustness, and assess parameter mismatch. Sensor lag, actuator rate limits, subcutaneous insulin kinetics, and comparison with a recognized virtual-patient platform are potential extensions, but would substantially expand the scope.
+
+\section{Conclusion}
+This corrected EBMM simulation study compared a tuned discrete PID controller and a Mamdani fuzzy PD-type controller over 84 scenarios and 588 primary simulation runs. Patient-specific basal-insulin accounting corrected the total infusion calculation and removed the negative-plasma-insulin cases found in the archived Stage-4 results.
+
+In the 50-case clean Monte Carlo experiment, PID achieved lower median tracking error, while fuzzy PD showed lower control activity. In the ten held-out sensor-noise scenarios, the primary fuzzy controller outperformed the primary noise-free-tuned PID on several measured outcomes. Noise-aware PID tuning materially improved the tested noisy-condition results while slightly increasing clean-condition tracking error. The evidence therefore supports a conditional, simulation-specific trade-off rather than a universal controller ranking or clinical recommendation.
+
+\section*{Research-Simulation Disclaimer}
+This work is a computational control-design study. It is not a clinically validated insulin-delivery system, does not estimate patient doses, and must not be used for treatment decisions. No clinical safety, efficacy, or dosing claim is made.
+
+\section*{Reproducibility Statement}
+The archived project includes source code, tests, notebooks, parameters, optimizer histories, CSV tables, figures, run metadata, and the original Stage-4 archive. The saved run log reports 300 tests passing. The revised manuscript re-analyzes archived outputs; the full 25-minute experiment pipeline was not rerun during that document revision. Accordingly, the archived test result is reported as an archived result, not as a fresh test execution for this manuscript.
+
+\section*{Author Contributions}
+The author list supplied for this manuscript is Ahmed Dahy, Tarek Wael, Mohamed Mahmoud, and Hager Mohsen. Individual contribution roles were not specified in the source material and are therefore not assigned here.
+
+\balance
+\begin{thebibliography}{3}
+\bibitem{nath}
+A. Nath, D. Deb, R. Dey, and S. Das, ``Blood glucose regulation in type 1 diabetic patients: an adaptive parametric compensation control-based approach,'' \emph{IET Systems Biology}, vol. 12, no. 5, pp. 219--225, 2018, doi: 10.1049/iet-syb.2017.0093.
+
+\bibitem{cobelli}
+C. Cobelli and B. Kovatchev, ``Developing the UVA/Padova Type 1 Diabetes Simulator: Modeling, Validation, Refinements, and Utility,'' \emph{Journal of Diabetes Science and Technology}, vol. 17, no. 6, pp. 1493--1505, 2023, doi: 10.1177/19322968231195081.
+
+\bibitem{sayed}
+A. Sayed, B. A. Zalam, M. Elhoushy, and E. Nabil, ``Optimized type-2 fuzzy controller based on IoMT for stabilizing the glucose level in type-1 diabetic patients,'' \emph{Scientific Reports}, vol. 13, Art. no. 14508, 2023, doi: 10.1038/s41598-023-41522-6.
+\end{thebibliography}
+
+\end{document}
