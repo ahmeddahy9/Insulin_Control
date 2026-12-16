@@ -1,0 +1,171 @@
+setting,level_1,0
+Fuzzy S_u_pos<=14,n_seeds,5.0
+Fuzzy S_u_pos<=14,J_best,14.670162340193881
+Fuzzy S_u_pos<=14,J_median,14.670202237291083
+Fuzzy S_u_pos<=14,J_spread,9.173934965289732e-05
+Fuzzy S_u_pos<=14,S_e_pos_median,223.32078111825297
+Fuzzy S_u_pos<=14,S_e_pos_min,222.03710143133227
+Fuzzy S_u_pos<=14,S_e_pos_max,223.88569225176064
+Fuzzy S_u_pos<=14,S_e_pos_cv,0.0030943562062666096
+Fuzzy S_u_pos<=14,S_de_median,0.5000037616924313
+Fuzzy S_u_pos<=14,S_de_min,0.5000002369449561
+Fuzzy S_u_pos<=14,S_de_max,0.500043417064223
+Fuzzy S_u_pos<=14,S_de_cv,3.6515366119562054e-05
+Fuzzy S_u_pos<=14,S_u_pos_median,13.995330561072773
+Fuzzy S_u_pos<=14,S_u_pos_min,13.992753431049017
+Fuzzy S_u_pos<=14,S_u_pos_max,13.999432322012401
+Fuzzy S_u_pos<=14,S_u_pos_cv,0.00020529827368683857
+Fuzzy S_u_pos<=14,seeds_with_bound_hits,5.0
+Fuzzy S_u_pos<=28,n_seeds,5.0
+Fuzzy S_u_pos<=28,J_best,14.623604333151103
+Fuzzy S_u_pos<=28,J_median,14.623628136264776
+Fuzzy S_u_pos<=28,J_spread,4.0830128712698865e-05
+Fuzzy S_u_pos<=28,S_e_pos_median,283.73602282126035
+Fuzzy S_u_pos<=28,S_e_pos_min,283.49686917214433
+Fuzzy S_u_pos<=28,S_e_pos_max,283.85880570426417
+Fuzzy S_u_pos<=28,S_e_pos_cv,0.0005303808349994653
+Fuzzy S_u_pos<=28,S_de_median,0.5000082417842009
+Fuzzy S_u_pos<=28,S_de_min,0.5000042502638351
+Fuzzy S_u_pos<=28,S_de_max,0.500016509600048
+Fuzzy S_u_pos<=28,S_de_cv,9.393304592036629e-06
+Fuzzy S_u_pos<=28,S_u_pos_median,27.99477293293168
+Fuzzy S_u_pos<=28,S_u_pos_min,27.988334853342202
+Fuzzy S_u_pos<=28,S_u_pos_max,27.999133008747283
+Fuzzy S_u_pos<=28,S_u_pos_cv,0.0001450623077708236
+Fuzzy S_u_pos<=28,seeds_with_bound_hits,5.0
+"Fuzzy base bounds (S_u_pos<=12.6), nominal obj",n_seeds,5.0
+"Fuzzy base bounds (S_u_pos<=12.6), nominal obj",J_best,14.692446194812803
+"Fuzzy base bounds (S_u_pos<=12.6), nominal obj",J_median,14.692523793229885
+"Fuzzy base bounds (S_u_pos<=12.6), nominal obj",J_spread,0.00016096358218575801
+"Fuzzy base bounds (S_u_pos<=12.6), nominal obj",S_e_pos_median,149.99067450100364
+"Fuzzy base bounds (S_u_pos<=12.6), nominal obj",S_e_pos_min,149.94075643355174
+"Fuzzy base bounds (S_u_pos<=12.6), nominal obj",S_e_pos_max,149.9960822216649
+"Fuzzy base bounds (S_u_pos<=12.6), nominal obj",S_e_pos_cv,0.00015300450794681285
+"Fuzzy base bounds (S_u_pos<=12.6), nominal obj",S_de_median,0.5000104247557671
+"Fuzzy base bounds (S_u_pos<=12.6), nominal obj",S_de_min,0.5000004775594027
+"Fuzzy base bounds (S_u_pos<=12.6), nominal obj",S_de_max,0.5000470353334112
+"Fuzzy base bounds (S_u_pos<=12.6), nominal obj",S_de_cv,3.708563936442422e-05
+"Fuzzy base bounds (S_u_pos<=12.6), nominal obj",S_u_pos_median,12.300567204364807
+"Fuzzy base bounds (S_u_pos<=12.6), nominal obj",S_u_pos_min,12.269183839284326
+"Fuzzy base bounds (S_u_pos<=12.6), nominal obj",S_u_pos_max,12.421352491937414
+"Fuzzy base bounds (S_u_pos<=12.6), nominal obj",S_u_pos_cv,0.004880650880351455
+"Fuzzy base bounds (S_u_pos<=12.6), nominal obj",seeds_with_bound_hits,5.0
+"Fuzzy base bounds, mismatch-aware obj",n_seeds,5.0
+"Fuzzy base bounds, mismatch-aware obj",J_best,15.112639633286475
+"Fuzzy base bounds, mismatch-aware obj",J_median,15.112649207954666
+"Fuzzy base bounds, mismatch-aware obj",J_spread,3.6089040351683366e-05
+"Fuzzy base bounds, mismatch-aware obj",S_e_pos_median,112.79457610707225
+"Fuzzy base bounds, mismatch-aware obj",S_e_pos_min,112.06495313409201
+"Fuzzy base bounds, mismatch-aware obj",S_e_pos_max,112.94195039680177
+"Fuzzy base bounds, mismatch-aware obj",S_e_pos_cv,0.0037521057381381066
+"Fuzzy base bounds, mismatch-aware obj",S_de_median,0.5000012044746924
+"Fuzzy base bounds, mismatch-aware obj",S_de_min,0.5000004780911471
+"Fuzzy base bounds, mismatch-aware obj",S_de_max,0.5000091919815484
+"Fuzzy base bounds, mismatch-aware obj",S_de_cv,8.736793445265315e-06
+"Fuzzy base bounds, mismatch-aware obj",S_u_pos_median,12.59873423425726
+"Fuzzy base bounds, mismatch-aware obj",S_u_pos_min,12.59741267483183
+"Fuzzy base bounds, mismatch-aware obj",S_u_pos_max,12.59956944017955
+"Fuzzy base bounds, mismatch-aware obj",S_u_pos_cv,7.766640545326424e-05
+"Fuzzy base bounds, mismatch-aware obj",seeds_with_bound_hits,5.0
+Fuzzy wide bounds (S_u_pos<=56),n_seeds,5.0
+Fuzzy wide bounds (S_u_pos<=56),J_best,14.600083250772666
+Fuzzy wide bounds (S_u_pos<=56),J_median,14.600092536213099
+Fuzzy wide bounds (S_u_pos<=56),J_spread,2.420787951962211e-05
+Fuzzy wide bounds (S_u_pos<=56),S_e_pos_median,299.9879877855173
+Fuzzy wide bounds (S_u_pos<=56),S_e_pos_min,299.9563262737839
+Fuzzy wide bounds (S_u_pos<=56),S_e_pos_max,299.9987465064114
+Fuzzy wide bounds (S_u_pos<=56),S_e_pos_cv,6.869384422747521e-05
+Fuzzy wide bounds (S_u_pos<=56),S_de_median,0.5000047897757458
+Fuzzy wide bounds (S_u_pos<=56),S_de_min,0.5000040043944516
+Fuzzy wide bounds (S_u_pos<=56),S_de_max,0.5000077817127444
+Fuzzy wide bounds (S_u_pos<=56),S_de_cv,3.130731418703836e-06
+Fuzzy wide bounds (S_u_pos<=56),S_u_pos_median,45.44373307918361
+Fuzzy wide bounds (S_u_pos<=56),S_u_pos_min,45.21304029262793
+Fuzzy wide bounds (S_u_pos<=56),S_u_pos_max,45.66149645137933
+Fuzzy wide bounds (S_u_pos<=56),S_u_pos_cv,0.0036848969047493345
+Fuzzy wide bounds (S_u_pos<=56),seeds_with_bound_hits,5.0
+"Fuzzy wide bounds, mismatch-aware obj",n_seeds,5.0
+"Fuzzy wide bounds, mismatch-aware obj",J_best,15.096798806137903
+"Fuzzy wide bounds, mismatch-aware obj",J_median,15.096802867876386
+"Fuzzy wide bounds, mismatch-aware obj",J_spread,0.0007909718426564183
+"Fuzzy wide bounds, mismatch-aware obj",S_e_pos_median,210.5926812026275
+"Fuzzy wide bounds, mismatch-aware obj",S_e_pos_min,112.57732067628199
+"Fuzzy wide bounds, mismatch-aware obj",S_e_pos_max,211.98201993789996
+"Fuzzy wide bounds, mismatch-aware obj",S_e_pos_cv,0.2300076864167633
+"Fuzzy wide bounds, mismatch-aware obj",S_de_median,0.5000010818780343
+"Fuzzy wide bounds, mismatch-aware obj",S_de_min,0.5000010390446707
+"Fuzzy wide bounds, mismatch-aware obj",S_de_max,0.5000061716477582
+"Fuzzy wide bounds, mismatch-aware obj",S_de_cv,4.525146701269017e-06
+"Fuzzy wide bounds, mismatch-aware obj",S_u_pos_median,27.293767357270283
+"Fuzzy wide bounds, mismatch-aware obj",S_u_pos_min,18.457557432243604
+"Fuzzy wide bounds, mismatch-aware obj",S_u_pos_max,27.518952923820464
+"Fuzzy wide bounds, mismatch-aware obj",S_u_pos_cv,0.15576357021303136
+"Fuzzy wide bounds, mismatch-aware obj",seeds_with_bound_hits,5.0
+"PID base bounds, mismatch-aware obj",n_seeds,5.0
+"PID base bounds, mismatch-aware obj",J_best,9.235402633012711
+"PID base bounds, mismatch-aware obj",J_median,9.236899745847806
+"PID base bounds, mismatch-aware obj",J_spread,0.010490596213035275
+"PID base bounds, mismatch-aware obj",Kp_median,0.5981582701681569
+"PID base bounds, mismatch-aware obj",Kp_min,0.5039749313045441
+"PID base bounds, mismatch-aware obj",Kp_max,0.6042230035864393
+"PID base bounds, mismatch-aware obj",Kp_cv,0.08057590747014703
+"PID base bounds, mismatch-aware obj",Ki_median,0.01944563318587248
+"PID base bounds, mismatch-aware obj",Ki_min,0.018442747296221383
+"PID base bounds, mismatch-aware obj",Ki_max,0.02011473888477724
+"PID base bounds, mismatch-aware obj",Ki_cv,0.031379945148942205
+"PID base bounds, mismatch-aware obj",Kd_median,11.52136205995469
+"PID base bounds, mismatch-aware obj",Kd_min,10.379568651218399
+"PID base bounds, mismatch-aware obj",Kd_max,11.662123368845961
+"PID base bounds, mismatch-aware obj",Kd_cv,0.04750627937047301
+"PID base bounds, mismatch-aware obj",seeds_with_bound_hits,0.0
+"PID base bounds, nominal obj",n_seeds,5.0
+"PID base bounds, nominal obj",J_best,8.596094177612459
+"PID base bounds, nominal obj",J_median,8.596408730050767
+"PID base bounds, nominal obj",J_spread,0.0029088735884439387
+"PID base bounds, nominal obj",Kp_median,0.6959961608428094
+"PID base bounds, nominal obj",Kp_min,0.6800666512094673
+"PID base bounds, nominal obj",Kp_max,0.7007444074950424
+"PID base bounds, nominal obj",Kp_cv,0.012949039937232032
+"PID base bounds, nominal obj",Ki_median,0.03213395633129386
+"PID base bounds, nominal obj",Ki_min,0.03065472604397885
+"PID base bounds, nominal obj",Ki_max,0.03266250221891574
+"PID base bounds, nominal obj",Ki_cv,0.025097769946510765
+"PID base bounds, nominal obj",Kd_median,13.681833456596834
+"PID base bounds, nominal obj",Kd_min,13.431788647118694
+"PID base bounds, nominal obj",Kd_max,13.768705658569267
+"PID base bounds, nominal obj",Kd_cv,0.01047870963462368
+"PID base bounds, nominal obj",seeds_with_bound_hits,0.0
+"PID wide bounds (log Ki), nominal obj",n_seeds,5.0
+"PID wide bounds (log Ki), nominal obj",J_best,8.588857017678869
+"PID wide bounds (log Ki), nominal obj",J_median,8.599260991544734
+"PID wide bounds (log Ki), nominal obj",J_spread,0.5218712226518871
+"PID wide bounds (log Ki), nominal obj",Kp_median,0.6982259766074803
+"PID wide bounds (log Ki), nominal obj",Kp_min,0.549817683058424
+"PID wide bounds (log Ki), nominal obj",Kp_max,1.0227940381660081
+"PID wide bounds (log Ki), nominal obj",Kp_cv,0.308140270222909
+"PID wide bounds (log Ki), nominal obj",Ki_median,0.026557136568310033
+"PID wide bounds (log Ki), nominal obj",Ki_min,1.450976448435947e-09
+"PID wide bounds (log Ki), nominal obj",Ki_max,0.03267293545888775
+"PID wide bounds (log Ki), nominal obj",Ki_cv,0.9221659304938753
+"PID wide bounds (log Ki), nominal obj",Kd_median,13.650549449284746
+"PID wide bounds (log Ki), nominal obj",Kd_min,11.717071227853339
+"PID wide bounds (log Ki), nominal obj",Kd_max,33.71218152194486
+"PID wide bounds (log Ki), nominal obj",Kd_cv,0.5590211592279511
+"PID wide bounds (log Ki), nominal obj",seeds_with_bound_hits,0.0
+"PID wide bounds, mismatch-aware obj",n_seeds,5.0
+"PID wide bounds, mismatch-aware obj",J_best,9.237832915464235
+"PID wide bounds, mismatch-aware obj",J_median,9.243539457866943
+"PID wide bounds, mismatch-aware obj",J_spread,0.006953628056171723
+"PID wide bounds, mismatch-aware obj",Kp_median,0.598976885418391
+"PID wide bounds, mismatch-aware obj",Kp_min,0.4985808406134411
+"PID wide bounds, mismatch-aware obj",Kp_max,0.6085757936530065
+"PID wide bounds, mismatch-aware obj",Kp_cv,0.09512066350768789
+"PID wide bounds, mismatch-aware obj",Ki_median,0.019402866676027808
+"PID wide bounds, mismatch-aware obj",Ki_min,0.018147236754300543
+"PID wide bounds, mismatch-aware obj",Ki_max,0.019714517595634026
+"PID wide bounds, mismatch-aware obj",Ki_cv,0.03210968183436182
+"PID wide bounds, mismatch-aware obj",Kd_median,11.626408296866153
+"PID wide bounds, mismatch-aware obj",Kd_min,10.261364222087636
+"PID wide bounds, mismatch-aware obj",Kd_max,11.923734259697099
+"PID wide bounds, mismatch-aware obj",Kd_cv,0.06559745512689581
+"PID wide bounds, mismatch-aware obj",seeds_with_bound_hits,0.0
